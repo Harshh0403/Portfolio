@@ -1,8 +1,8 @@
 "use client";
 
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { education, experience, profile } from "@/lib/data";
+import { certifications, education, experience } from "@/lib/data";
 import { motion } from "framer-motion";
 
 function TimelineItem({
@@ -77,11 +77,28 @@ export function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-8"
+              className="mt-2"
             >
-              <MagneticButton href={profile.resumeUrl} variant="ghost">
-                Download resume
-              </MagneticButton>
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-muted-2">
+                Certifications
+              </h3>
+              <GlassCard className="p-5">
+                {certifications.map((cert) => (
+                  <div key={cert.name} className="flex flex-col gap-1">
+                    <a
+                      href={cert.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium hover:text-accent-blue transition-colors"
+                    >
+                      {cert.name}
+                    </a>
+                    <span className="text-xs text-muted">
+                      {cert.issuer} — {cert.date}
+                    </span>
+                  </div>
+                ))}
+              </GlassCard>
             </motion.div>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { profile, projects } from "@/lib/data";
+import { projects } from "@/lib/data";
 import { motion } from "framer-motion";
 import Image from "next/image";
 
@@ -34,14 +34,38 @@ export function Projects() {
                     i % 2 === 1 ? "md:order-2" : ""
                   }`}
                 >
-                  <Image
-                    src={project.image}
-                    alt={project.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 45vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                  {project.image ? (
+                    <>
+                      <Image
+                        src={project.image}
+                        alt={project.name}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+                    </>
+                  ) : project.liveUrl ? (
+                    <div className="absolute inset-0 bg-white">
+                      <iframe
+                        src={project.liveUrl}
+                        title={`${project.name} live preview`}
+                        loading="lazy"
+                        sandbox="allow-scripts allow-same-origin"
+                        className="pointer-events-none w-[400%] h-[400%] origin-top-left scale-[0.25] border-0"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
+                      <span className="absolute top-3 left-3 rounded-full glass px-3 py-1 text-[10px] uppercase tracking-[0.15em] text-muted">
+                        Live preview
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent-blue/20 via-accent-violet/15 to-accent-cyan/10">
+                      <span className="text-4xl font-semibold tracking-tight text-foreground/30">
+                        {project.name}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -88,27 +112,6 @@ export function Projects() {
               </GlassCard>
             </motion.div>
           ))}
-
-          <motion.a
-            href={profile.socials.find((s) => s.label === "GitHub")?.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="group flex items-center justify-between rounded-3xl glass p-8 transition-colors hover:border-border-strong"
-          >
-            <div>
-              <h3 className="text-xl font-semibold">More on GitHub</h3>
-              <p className="mt-1 text-sm text-muted">
-                Smaller builds, experiments, and everything else I ship.
-              </p>
-            </div>
-            <span className="text-2xl transition-transform group-hover:translate-x-1.5">
-              →
-            </span>
-          </motion.a>
         </div>
       </div>
     </section>

@@ -12,7 +12,7 @@ export function About() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="About"
-          title="A frontend engineer who thinks in data."
+          title="An AI developer who ships end-to-end."
           description={profile.bio}
         />
 

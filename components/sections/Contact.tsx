@@ -51,7 +51,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="Contact"
           title="Let's build something."
-          description="Open to frontend roles, freelance projects, and interesting problems. Reach out directly, or send a note below."
+          description="Open to AI/ML roles, freelance projects, and interesting problems. Reach out directly, or send a note below."
           align="center"
         />
 

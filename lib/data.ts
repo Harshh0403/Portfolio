@@ -1,19 +1,16 @@
 export const profile = {
   name: "Harsh Jadhav",
-  role: "Frontend Engineer",
-  tagline: "Building fast, data-aware web experiences.",
-  location: "Vadodara, Gujarat, India",
+  role: "AI Developer",
+  tagline: "Building AI-driven solutions for real business problems.",
+  location: "Navsari, Gujarat, India",
   email: "Jadhavharsh0403@gmail.com",
   phone: "+91 7990325784",
-  resumeUrl:
-    "https://drive.google.com/file/d/1v68VnBpojtWMHbKcr599kFwgDgjgWPUn/view?usp=sharing",
-  bio: "Frontend developer with a builder's grip on HTML, CSS and JavaScript, and a data person's comfort with SQL and MongoDB. I care about the seam between good design and working systems — interfaces that feel effortless, backed by data flows that hold up. Currently pursuing a Bachelor's in Computer Application while shipping real products.",
+  bio: "AI Developer at a product-based firm, building AI-driven solutions around real business use cases — CRM automation, model and API integration, and applied data analysis. I bring a full-stack engineering background to the table, so I ship systems end-to-end: backend logic, data workflows, and the interfaces on top of them.",
   quickFacts: [
-    { label: "Profile", value: "Frontend & Analytics" },
-    { label: "Domain", value: "Frontend Development, AI/ML, Databases" },
-    { label: "Education", value: "Bachelor of Computer Application" },
-    { label: "Languages", value: "English, Hindi, Gujarati, Marathi" },
-    { label: "Interests", value: "Traveling, Photography, Teaching" },
+    { label: "Profile", value: "AI/ML Engineer & Full-Stack Developer" },
+    { label: "Domain", value: "AI/ML, Automation, Backend & Web Development" },
+    { label: "Education", value: "Bachelor of Computer Applications (CGPA 6.7)" },
+    { label: "Languages", value: "English, Hindi, Marathi" },
   ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/harsh-jadhav-7412592aa/" },
@@ -25,43 +22,68 @@ export const profile = {
 
 export const skills = [
   {
-    category: "Frontend",
-    items: ["HTML5", "CSS3", "JavaScript", "React.js", "Bootstrap", "Responsive Design"],
+    category: "AI & Data Science",
+    items: ["Python", "Machine Learning", "Artificial Intelligence", "Data Analysis", "Automation"],
   },
   {
-    category: "Backend & Data",
-    items: ["Node.js", "Express.js", "MongoDB", "SQL", "Python", "PySpark"],
+    category: "Backend & Integration",
+    items: ["Node.js", "REST APIs", "MongoDB", "SQL", "API Integration", "Backend Development"],
   },
   {
-    category: "Tools & Analytics",
-    items: ["Git", "JIRA", "Google Analytics", "SEO", "Excel", "Cloud Basics"],
+    category: "Languages & Tools",
+    items: ["JavaScript", "React.js", "Git", "Debugging"],
   },
 ];
 
 export const experience = [
   {
-    period: "Ongoing",
-    title: "Web Developer",
-    org: "Independent / Freelance",
+    period: "Mar 2026 — Current",
+    title: "AI/ML Engineer",
+    org: "Enjay IT Solutions Ltd, Bhilad — Vapi, India",
     points: [
-      "Built SellBy, an e-commerce platform with full CRUD product management and a streamlined buying flow.",
-      "Developed YouReach.in, a local business directory with advanced filters, MongoDB, Node.js and Express.js.",
-      "Built Koa Cafe, a MERN-based dine-in ordering system with real-time order updates for staff.",
-      "Owned backend data workflows end-to-end using MongoDB and Node.js across all three projects.",
+      "Developing AI-driven solutions for CRM automation and workflows.",
+      "Integrating AI models and APIs into real-world applications.",
+      "Building backend logic for automation and data analysis.",
+      "Generating insights to support business decision-making.",
+    ],
+  },
+  {
+    period: "Jan 2025 — Mar 2025",
+    title: "Full Stack Web Developer Intern",
+    org: "Pardy Panda Studios, Vadodara, India",
+    points: [
+      "Tested and validated web applications for performance and reliability.",
+      "Integrated APIs and handled structured and unstructured data.",
+      "Debugged and resolved technical issues, improving system stability.",
+      "Collaborated remotely following structured development processes.",
     ],
   },
 ];
 
 export const education = [
   {
-    period: "2022 — Present",
-    title: "Bachelor of Computer Application",
-    org: "Maharaja Sayajirao University, Baroda",
+    period: "Jun 2022 — May 2025",
+    title: "Bachelor of Computer Applications",
+    org: "Maharaja Sayajirao University of Baroda — CGPA 6.7",
   },
   {
-    period: "2020 — 2022",
-    title: "Higher Secondary School",
-    org: "Vidhyakunj High School, Navsari",
+    period: "Jul 2021 — Apr 2022",
+    title: "Higher Secondary Certificate",
+    org: "Gujarat Secondary and Higher Secondary Education Board, Navsari",
+  },
+  {
+    period: "Jul 2019 — Mar 2020",
+    title: "Secondary School Certificate",
+    org: "Gujarat Secondary and Higher Secondary Education Board, Navsari",
+  },
+];
+
+export const certifications = [
+  {
+    name: "Python for Data Science, AI & Development",
+    issuer: "IBM (via Coursera)",
+    date: "Jan 2025",
+    url: "https://coursera.org/verify/PD77O9SFX9I9",
   },
 ];
 
@@ -75,6 +97,17 @@ export const projects = [
     stack: ["MongoDB", "Node.js", "Express.js", "JavaScript"],
     image: "/images/youreach.jpg",
     liveUrl: "https://www.youreach.in/",
+    githubUrl: "https://github.com/Harshh0403",
+  },
+  {
+    slug: "bhuwan-enterprise",
+    name: "Bhuwan Enterprise",
+    tagline: "Business & e-commerce presence platform",
+    description:
+      "A combined e-commerce and business presence website for Bhuwan Enterprise, giving the company an online storefront alongside a professional digital front door.",
+    stack: ["Web Development", "E-Commerce", "Business Site"],
+    image: undefined,
+    liveUrl: "https://bhuwanenterprise.vercel.app/",
     githubUrl: "https://github.com/Harshh0403",
   },
   {
