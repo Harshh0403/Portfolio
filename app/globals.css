@@ -63,6 +63,14 @@ body {
   color: white;
 }
 
+body.custom-cursor-active,
+body.custom-cursor-active a,
+body.custom-cursor-active button,
+body.custom-cursor-active input,
+body.custom-cursor-active textarea {
+  cursor: none;
+}
+
 /* ---------- Glass surfaces ---------- */
 .glass {
   background: var(--surface);

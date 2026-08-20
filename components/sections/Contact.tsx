@@ -68,15 +68,6 @@ export function Contact() {
                 </a>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.15em] text-muted-2">Phone</p>
-                <a
-                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
-                  className="mt-1 block text-lg font-medium hover:text-accent-blue transition-colors"
-                >
-                  {profile.phone}
-                </a>
-              </div>
-              <div>
                 <p className="text-xs uppercase tracking-[0.15em] text-muted-2">Location</p>
                 <p className="mt-1 text-lg font-medium">{profile.location}</p>
               </div>

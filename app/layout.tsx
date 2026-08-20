@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { CustomCursor } from "@/components/effects/CustomCursor";
+import { ScrollProgress } from "@/components/effects/ScrollProgress";
 import { profile } from "@/lib/data";
 import "./globals.css";
 
@@ -35,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <SmoothScroll>
           <div className="noise-overlay" />
+          <ScrollProgress />
+          <CustomCursor />
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />

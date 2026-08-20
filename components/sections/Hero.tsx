@@ -2,20 +2,54 @@
 
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 import { HeroVisual } from "@/components/three/HeroVisual";
+import { useRichInteractions } from "@/lib/hooks";
 import { profile } from "@/lib/data";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, type MouseEvent } from "react";
 
 export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const richInteractions = useRichInteractions();
+
+  const spotX = useMotionValue(50);
+  const spotY = useMotionValue(38);
+  const springSpotX = useSpring(spotX, { stiffness: 60, damping: 20 });
+  const springSpotY = useSpring(spotY, { stiffness: 60, damping: 20 });
+  const spotlight = useTransform(
+    [springSpotX, springSpotY],
+    ([sx, sy]) =>
+      `radial-gradient(520px circle at ${sx}% ${sy}%, rgba(78,225,255,0.10), transparent 70%)`
+  );
+
+  function handleMouseMove(e: MouseEvent<HTMLElement>) {
+    if (!richInteractions || !heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    spotX.set(((e.clientX - rect.left) / rect.width) * 100);
+    spotY.set(((e.clientY - rect.top) / rect.height) * 100);
+  }
+
+  const [firstName, lastName] = profile.name.split(" ");
+
   return (
     <section
       id="home"
+      ref={heroRef}
+      onMouseMove={handleMouseMove}
       className="relative min-h-[100svh] flex flex-col justify-center overflow-hidden pt-24"
     >
       <AuroraBackground />
       <div className="absolute inset-0 -z-0">
         <HeroVisual />
       </div>
+      {richInteractions && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{ background: spotlight }}
+        />
+      )}
 
       <div className="relative z-10 mx-auto max-w-6xl w-full px-6">
         <motion.span
@@ -34,8 +68,8 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="mt-6 text-5xl sm:text-6xl md:text-8xl font-semibold tracking-tight leading-[0.95]"
         >
-          {profile.name.split(" ")[0]}{" "}
-          <span className="gradient-text">{profile.name.split(" ")[1]}</span>
+          <ScrambleText text={firstName} delay={400} />{" "}
+          <ScrambleText text={lastName} delay={550} className="gradient-text" />
         </motion.h1>
 
         <motion.p
