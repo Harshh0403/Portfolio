@@ -2,14 +2,13 @@ export const profile = {
   name: "Harsh Jadhav",
   role: "AI Developer",
   tagline: "Building AI-driven solutions for real business problems.",
-  location: "Navsari, Gujarat, India",
+  location: "Gujarat, India",
   email: "Jadhavharsh0403@gmail.com",
   bio: "AI Developer at a product-based firm, building AI-driven solutions around real business use cases — CRM automation, model and API integration, and applied data analysis. I bring a full-stack engineering background to the table, so I ship systems end-to-end: backend logic, data workflows, and the interfaces on top of them.",
   quickFacts: [
     { label: "Profile", value: "AI/ML Engineer & Full-Stack Developer" },
     { label: "Domain", value: "AI/ML, Automation, Backend & Web Development" },
     { label: "Education", value: "Bachelor of Computer Applications (CGPA 6.7)" },
-    { label: "Languages", value: "English, Hindi, Marathi" },
   ],
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/harsh-jadhav-7412592aa/" },
